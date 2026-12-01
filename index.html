@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BP Report Viewer</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><h1>BP Report Viewer</h1><p>Bundle events from the destination archive</p></div>
+      <button id="refresh" type="button">Refresh archive</button>
+    </header>
+    <section aria-label="Report filters" class="filters">
+      <label>Bundle or node<input id="search" type="search" placeholder="Search by bundle ID or EID"></label>
+      <label>Format<select id="format"><option value="">All formats</option><option>BSR</option><option>CRS</option><option>Legacy CRS</option></select></label>
+      <label>Event<select id="event"><option value="">All events</option><option>Reception</option><option>Forwarding</option><option>Delivery</option><option>Deletion</option><option>Custody accepted</option><option>Custody rejected</option><option>Legacy report</option></select></label>
+      <label>Reporter trust<select id="verification"><option value="">All reports</option><option>Verified</option><option>Unverified</option></select></label>
+    </section>
+    <div class="status" id="status" role="status">Loading archive…</div>
+    <details id="issues" hidden><summary id="issue-count"></summary><ul id="issue-list"></ul></details>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Event time (UTC)</th><th>Event</th><th>Reporting node</th><th>Reporter trust</th><th>Bundle or sequence</th><th>Format</th><th>Details</th></tr></thead>
+        <tbody id="events"></tbody>
+      </table>
+    </div>
+    <nav aria-label="Event pages"><button id="previous" disabled>Previous</button> <button id="next" disabled>Next</button></nav>
+  </main>
+</body>
+</html>
